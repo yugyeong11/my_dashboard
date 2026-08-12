@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>공무원 인사교류 활성화 및 채용제도 개선 안내</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;800&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1E3A8A;
+            --primary-light: #2563EB;
+            --primary-dark: #0F172A;
+            --accent: #0284C7;
+            --accent-bg: #EFF6FF;
+            --bg-body: #F8FAFC;
+            --card-bg: #FFFFFF;
+            --text-main: #1E293B;
+            --text-sub: #475569;
+            --text-muted: #64748B;
+            --border-color: #E2E8F0;
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.02);
+            --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+            --shadow-lg: 0 10px 25px rgba(15, 23, 42, 0.1);
+            --radius-md: 12px;
+            --radius-lg: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.7;
+            word-break: keep-all;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Top Notification Bar */
+        .top-bar {
+            background-color: var(--primary-dark);
+            color: #94A3B8;
+            font-size: 0.875rem;
+            padding: 8px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .top-bar .badge {
+            background: rgba(37, 99, 235, 0.3);
+            color: #60A5FA;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 500;
+            margin-right: 8px;
+        }
+
+        /* Header Area */
+        header.hero {
+            background: linear-gradient(135deg, #1E3A8A 0%, #1E40AF 50%, #0D9488 100%);
+            color: #FFFFFF;
+            padding: 60px 24px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+        }
+
+        header.hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .hero-container {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-dept {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        header.hero h1 {
+            font-size: 2.25rem;
+            font-weight: 800;
+            line-height: 1.35;
+            margin-bottom: 16px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.15);
+        }
+
+        .hero-meta {
+            font-size: 0.95rem;
+            color: #E2E8F0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        /* Main Container */
+        main {
+            max-width: 900px;
+            margin: -30px auto 60px;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Card Section Styles */
+        .card {
+            background-color: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 36px;
+            margin-bottom: 32px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid var(--accent-bg);
+        }
+
+        .section-icon {
+            width: 42px;
+            height: 42px;
+            background-color: var(--accent-bg);
+            color: var(--primary-light);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .section-header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        /* Content List Styles */
+        .feature-list {
+            list-style: none;
+            display: grid;
+            gap: 16px;
+        }
+
+        .feature-list li {
+            position: relative;
+            padding-left: 32px;
+            font-size: 1.05rem;
+            color: var(--text-main);
+            background: #F8FAFC;
+            padding: 16px 20px 16px 44px;
+            border-radius: var(--radius-md);
+            border-left: 4px solid var(--primary-light);
+        }
+
+        .feature-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 18px;
+            top: 16px;
+            color: var(--primary-light);
+            font-weight: 800;
+            font-size: 1.1rem;
+        }
+
+        .feature-list li strong {
+            color: var(--primary);
+        }
+
+        /* Quote Section */
+        .quote-card {
+            background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%);
+            border: 1px solid #BFDBFE;
+            border-radius: var(--radius-lg);
+            padding: 36px;
+            margin-bottom: 32px;
+            position: relative;
+        }
+
+        blockquote {
+            position: relative;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1E3A8A;
+            line-height: 1.6;
+            margin-bottom: 16px;
+            padding-left: 24px;
+            border-left: 4px solid var(--primary-light);
+        }
+
+        .quote-author {
+            text-align: right;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #3B82F6;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border-color);
+            background-color: #FFFFFF;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 640px) {
+            header.hero h1 {
+                font-size: 1.65rem;
+            }
+            .card {
+                padding: 24px;
+            }
+            blockquote {
+                font-size: 1.05rem;
+            }
+            .top-bar {
+                flex-direction: column;
+                gap: 4px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Upper Metadata Bar -->
+    <div class="top-bar">
+        <div><span class="badge">행정안전부</span> 보도자료 안내 페이지</div>
+        <div>발표일: 2026년 5월 11일</div>
+    </div>
+
+    <!-- Page Header (보도자료 H1 제목) -->
+    <header class="hero">
+        <div class="hero-container">
+            <span class="hero-dept">행정안전부 지방인사제도과</span>
+            <h1>공무원 인사교류 활성화 및 채용제도 개선 입법예고</h1>
+            <div class="hero-meta">
+                <span>입법예고 기간: 2026. 05. 11. ~ 06. 10.</span>
+                <span>|</span>
+                <span>문의: 044-205-3347</span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Section 1: 인사 인센티브 -->
+        <section class="card" id="section-incentive">
+            <div class="section-header">
+                <div class="section-icon">1</div>
+                <h2>인사 인센티브</h2>
+            </div>
+            <ul class="feature-list">
+                <li>
+                    <strong>승진 소요 연수 단축:</strong> 핵심 인사교류 직위 또는 민간기업 전담공무원으로 근무할 경우, 교류 기간의 절반을 최대 1년 범위 내에서 승진 소요 연수에서 감면합니다.
+                </li>
+                <li>
+                    <strong>특별승진 기회 부여:</strong> 해당 직위에서 1년 이상 근무하며 우수한 성과를 낸 공무원에게 특별승진 기회를 부여합니다.
+                </li>
+                <li>
+                    <strong>대우공무원 혜택 확대:</strong> 민간기업 전담공무원에게도 인사교류자와 동일하게 대우공무원 산정 시 교류 기간 경력 100% 단축 혜택을 확대 적용합니다.
+                </li>
+                <li>
+                    <strong>근무성적 및 성과급 의무 보장:</strong> 인사교류자는 평정 단위를 분리하여 근무성적평정 최소 '우' 등급, 성과급 최소 'A' 등급을 의무 보장하며 최상위 성과자에게는 특별성과가산금 지급 근거를 마련합니다.
+                </li>
+            </ul>
+        </section>
+
+        <!-- Section 2: 채용제도 개선 -->
+        <section class="card" id="section-recruitment">
+            <div class="section-header">
+                <div class="section-icon">2</div>
+                <h2>채용제도 개선</h2>
+            </div>
+            <ul class="feature-list">
+                <li>
+                    <strong>8급 공채 한국사 과목 대체:</strong> 수험생 부담 완화를 위해 2027년부터 8급 공채 한국사 과목을 '한국사능력검정시험(3급 이상)'으로 대체합니다.
+                </li>
+                <li>
+                    <strong>경력 단축 및 직급 확대:</strong> 특정 분야 경력경쟁채용의 필요 경력을 1년 범위 내 단축 허용하고, 우수 인재 추천채용제 대상 직급을 현행 8급 이하에서 7급까지 확대합니다.
+                </li>
+                <li>
+                    <strong>취약 청년 공직 진출 지원:</strong> 9급 공채 저소득층 구분모집 대상에 '자립준비청년'과 '보호기간 연장청년'을 신규 추가하고, 자격 유지 기간 요구조건을 2년에서 1년으로 완화합니다.
+                </li>
+            </ul>
+        </section>
+
+        <!-- Section 3: 장관 인용구 -->
+        <section class="quote-card">
+            <blockquote>
+                "공직사회의 개방성을 확대하고 활력을 제고할 수 있도록 지방인사제도를 적극적으로 개선해 나가겠다."
+            </blockquote>
+            <div class="quote-author">
+                — 윤호중 행정안전부 장관
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 행정안전부 지방인사제도과. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
